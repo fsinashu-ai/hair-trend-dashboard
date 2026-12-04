@@ -9,7 +9,9 @@
     "lint": "eslint",
     "test": "node --test tests/*.test.mjs",
     "blog:brief": "node tools/blog-brief/export-blog-brief.mjs",
-    "sc:inspect": "node tools/search-console/inspect-urls.mjs"
+    "sc:inspect": "node tools/search-console/inspect-urls.mjs",
+    "ga4:report": "node tools/ga4/report.mjs",
+    "ads:report": "node tools/google-ads/report.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.9.0",

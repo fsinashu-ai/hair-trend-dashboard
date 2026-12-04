@@ -60,7 +60,7 @@ function normalizeKeyFilePath(value) {
   return trimmed;
 }
 
-async function loadConfig(env, readKeyFile) {
+export async function loadConfig(env, readKeyFile) {
   const keyFilePath = normalizeKeyFilePath(env.GOOGLE_SERVICE_ACCOUNT_KEY_FILE || "");
   if (!keyFilePath) return { config: readConfig(env), keyFilePath: "" };
 
@@ -132,11 +132,11 @@ export function formatReport(results, secrets = []) {
   return `${lines.join("\n")}\n`;
 }
 
-async function getAccessToken(config, fetchImpl, now) {
+export async function getAccessToken(config, fetchImpl, now, requestedScope = scope) {
   const issuedAt = Math.floor(now.getTime() / 1000);
   const encode = (value) => Buffer.from(value).toString("base64url");
   const header = encode(JSON.stringify({ alg: "RS256", typ: "JWT" }));
-  const claims = encode(JSON.stringify({ aud: tokenUrl, exp: issuedAt + 3600, iat: issuedAt, iss: config.clientEmail, scope }));
+  const claims = encode(JSON.stringify({ aud: tokenUrl, exp: issuedAt + 3600, iat: issuedAt, iss: config.clientEmail, scope: requestedScope }));
   const unsigned = `${header}.${claims}`;
   const signature = createSign("RSA-SHA256").update(unsigned).sign(config.privateKey);
   const assertion = `${unsigned}.${encode(signature)}`;
